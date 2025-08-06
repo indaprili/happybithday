@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
+</head>
+<body>
+
+  <!-- 🌹 Landing Page Section -->
+  <section class="landing" id="landing">
+    <h1 class="landing-title">Happy Birthday, My Love 💖</h1>
+    <button class="next-button" id="nextBtn">Next</button>
+  </section>
+
+  <!-- 🌌 Main Content Section (initially hidden) -->
+  <section class="main-content hidden" id="mainContent">
+    <div id="particles-js"></div>
+
+    <!-- Music -->
+    <audio id="bg-music" autoplay loop>
+      <source src="audio/your-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero Message -->
+    <section class="hero">
+      <h1>🌹 Happy Birthday, <span class="name">Muhammad Rayhan Agus Pratama</span>! 🌹</h1>
+      <div id="typed-text"></div>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section class="countdown">
+      <h2>Countdown to your next birthday:</h2>
+      <div id="countdown-timer"></div>
+    </section>
+
+    <!-- Secret Code Box -->
+    <section class="secret-box" id="secretBox">
+      <p class="secret-prompt">Masukkan kode rahasia untuk membuka hadiah 🎁</p>
+      <input type="text" id="secretInput" placeholder="Masukkan kode...">
+      <button class="unlock-button" id="unlockBtn">Buka!</button>
+    </section>
+
+    <!-- Surprise Popup Image (hidden by default) -->
+    <div class="popup hidden" id="lovePopup">
+      <div class="popup-content">
+        <span class="close-btn" id="closePopup">&times;</span>
+        <h2>💌 Surprise Love Letter 💌</h2>
+        <img src="images/love-letter.png" alt="Love Letter" class="love-image">
+      </div>
+    </div>
+
+    <!-- Wrong Code Message -->
+    <div class="wrong-code-screen hidden" id="wrongCode">
+      <div class="wrong-code-content">
+        <h2>Yah, salah 😢</h2>
+        <p>Kamu lupa momen penting kita?</p>
+        <button id="retryBtn" class="retry-button">Coba Lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Canvas Love Animation -->
+  <canvas id="love-canvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

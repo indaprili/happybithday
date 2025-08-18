@@ -1,123 +1,170 @@
-// script.js
+// === ELEMENTS ===
+const loadingScreen = document.getElementById('loadingScreen');
+const nextBtn       = document.getElementById('nextBtn');
+const landing       = document.getElementById('landing');
+const mainContent   = document.getElementById('mainContent');
 
-// Landing Page - Next button
-const nextBtn = document.getElementById("nextBtn");
-const landing = document.getElementById("landing");
-const mainContent = document.getElementById("mainContent");
+const bgMusic   = document.getElementById('bg-music');
+const voiceNote = document.getElementById('voice-note');
+const playMusicBtn = document.getElementById('playMusic');
+const playVoiceBtn = document.getElementById('playVoice');
 
-nextBtn.addEventListener("click", () => {
-  landing.classList.add("hidden");
-  mainContent.classList.remove("hidden");
+// Popup & Secret
+const unlockBtn  = document.getElementById('unlockBtn');
+const secretInput= document.getElementById('secretInput');
+const lovePopup  = document.getElementById('lovePopup');
+const wrongCode  = document.getElementById('wrongCode');
+const retryBtn   = document.getElementById('retryBtn');
+const secretBox  = document.getElementById('secretBox');
+const closePopup = document.getElementById('closePopup');
+
+// Canvas (hearts)
+const canvas = document.getElementById('love-canvas');
+const ctx = canvas.getContext('2d');
+
+// === 0) LOADING → LANDING (2s) ===
+window.addEventListener('load', () => {
+  // show loading for ~2s then reveal landing
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+    landing.classList.remove('hidden');
+  }, 2000);
 });
 
-// Countdown to next birthday (24 August)
+// === 1) LANDING → MAIN (button) ===
+nextBtn.addEventListener('click', async () => {
+  landing.classList.add('hidden');
+  mainContent.classList.remove('hidden');
+
+  // try starting bgMusic on user gesture
+  try {
+    await bgMusic.play();
+    playMusicBtn.textContent = '⏸ Pause Music';
+    playMusicBtn.setAttribute('aria-pressed', 'true');
+  } catch (_) {
+    // if blocked, leave button to manually start
+    playMusicBtn.textContent = '▶ Play Music';
+  }
+
+  // Start Typed.js after main visible (for nicer effect)
+  new Typed('#typed-text', {
+    strings: [
+      "Semoga hari-harimu penuh cinta dan kebahagiaan 💖",
+      "Terima kasih telah hadir di dunia ini 🌍",
+      "Selamat ulang tahun yang ke-23! 🎂",
+      "I love youu kakk 💖",
+      "Semoga semua impianmu menjadi kenyataan! 🌟",
+      "Kamu adalah bintang yang bersinar di hidupku ⭐",
+      "Dari Linda Cantik💖",
+      "Special for you! 🎁",
+    ],
+    typeSpeed: 50,
+    backSpeed: 30,
+    loop: true
+  });
+});
+
+// === MUSIC CONTROLS ===
+playMusicBtn.addEventListener('click', async () => {
+  if (bgMusic.paused) {
+    try { await bgMusic.play(); } catch(_) {}
+    playMusicBtn.textContent = '⏸ Pause Music';
+    playMusicBtn.setAttribute('aria-pressed', 'true');
+  } else {
+    bgMusic.pause();
+    playMusicBtn.textContent = '▶ Play Music';
+    playMusicBtn.setAttribute('aria-pressed', 'false');
+  }
+});
+
+playVoiceBtn.addEventListener('click', async () => {
+  if (voiceNote.paused) {
+    try { await voiceNote.play(); } catch(_) {}
+    playVoiceBtn.textContent = '⏸ Pause Voice Note';
+    playVoiceBtn.setAttribute('aria-pressed', 'true');
+  } else {
+    voiceNote.pause();
+    voiceNote.currentTime = 0; // restart on next play
+    playVoiceBtn.textContent = '▶ Play Voice Note';
+    playVoiceBtn.setAttribute('aria-pressed', 'false');
+  }
+});
+
+// === COUNTDOWN (to Aug 24) ===
 function updateCountdown() {
-  const birthday = new Date(new Date().getFullYear(), 7, 24); // 7 = August
+  const birthday = new Date(new Date().getFullYear(), 7, 24); // Aug = 7
   const now = new Date();
   if (now > birthday) birthday.setFullYear(birthday.getFullYear() + 1);
   const diff = birthday - now;
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  const days    = Math.floor(diff / (1000*60*60*24));
+  const hours   = Math.floor((diff / (1000*60*60)) % 24);
+  const minutes = Math.floor((diff / (1000*60)) % 60);
   const seconds = Math.floor((diff / 1000) % 60);
-  document.getElementById("countdown-timer").innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  document.getElementById('countdown-timer').innerText =
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
 }
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// Secret Code Logic
-const unlockBtn = document.getElementById("unlockBtn");
-const secretInput = document.getElementById("secretInput");
-const lovePopup = document.getElementById("lovePopup");
-const wrongCode = document.getElementById("wrongCode");
-const retryBtn = document.getElementById("retryBtn");
-const secretBox = document.getElementById("secretBox");
-
-unlockBtn.addEventListener("click", () => {
+// === SECRET CODE ===
+unlockBtn.addEventListener('click', () => {
   const code = secretInput.value.trim();
-  if (code === "191219") {
-    lovePopup.classList.remove("hidden");
-    secretBox.classList.add("hidden");
-    wrongCode.classList.add("hidden");
+  if (code === '191219') {
+    lovePopup.classList.remove('hidden');
+    secretBox.classList.add('hidden');
+    wrongCode.classList.add('hidden');
   } else {
-    wrongCode.classList.remove("hidden");
-    secretBox.classList.add("hidden");
+    wrongCode.classList.remove('hidden');
+    secretBox.classList.add('hidden');
   }
 });
 
-retryBtn.addEventListener("click", () => {
-  secretBox.classList.remove("hidden");
-  wrongCode.classList.add("hidden");
-  secretInput.value = "";
+retryBtn.addEventListener('click', () => {
+  secretBox.classList.remove('hidden');
+  wrongCode.classList.add('hidden');
+  secretInput.value = '';
+  secretInput.focus();
 });
 
-// Close popup
-const closePopup = document.getElementById("closePopup");
-closePopup.addEventListener("click", () => {
-  lovePopup.classList.add("hidden");
-  secretBox.classList.remove("hidden");
+closePopup.addEventListener('click', () => {
+  lovePopup.classList.add('hidden');
+  secretBox.classList.remove('hidden');
 });
 
-// === TYPED.JS - Ucapan Ketik ===
-new Typed('#typed-text', {
-  strings: [
-    "Semoga hari-harimu penuh cinta dan kebahagiaan 💖",
-    "Terima kasih telah hadir di dunia ini 🌍",
-    "Selamat ulang tahun yang ke-23! 🎂"
-  ],
-  typeSpeed: 50,
-  backSpeed: 30,
-  loop: true
-});
-
-// === PARTICLES.JS - Mawar Merah ===
+// === PARTICLES.JS (roses) — visible from the start ===
 particlesJS('particles-js', {
   particles: {
     number: { value: 80 },
     color: { value: "#ff4f87" },
-    shape: {
-      type: "image",
-      image: {
-        src: "assets/rose.png",
-        width: 100,
-        height: 100
-      }
-    },
-    size: { value: 20, random: true },
-    move: {
-      direction: "bottom",
-      speed: 2
-    },
+    shape: { type: "image", image: { src: "assets/rose.png", width: 100, height: 100 } },
+    size: { value: 18, random: true },
+    move: { direction: "bottom", speed: 1.6 },
     opacity: { value: 0.6 }
   },
   retina_detect: true
 });
 
-// === LOVE FALLING ANIMATION 💕 ===
-const canvas = document.getElementById('love-canvas');
-const ctx = canvas.getContext('2d');
-let hearts = [];
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-window.addEventListener('resize', () => {
-  canvas.width = window.innerWidth;
+// === LOVE HEARTS CANVAS ===
+function resizeCanvas(){
+  canvas.width  = window.innerWidth;
   canvas.height = window.innerHeight;
-});
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
 
+let hearts = [];
 function createHeart() {
   return {
     x: Math.random() * canvas.width,
     y: -10,
     size: 10 + Math.random() * 10,
-    speed: 1 + Math.random() * 2,
+    speed: 0.8 + Math.random() * 1.8,
     alpha: 0.5 + Math.random() * 0.5,
     swing: Math.random() * 2,
     offset: Math.random() * 100,
   };
 }
-
 function drawHeart(x, y, size, alpha) {
   ctx.save();
   ctx.translate(x, y);
@@ -132,7 +179,6 @@ function drawHeart(x, y, size, alpha) {
   ctx.fill();
   ctx.restore();
 }
-
 function animateHearts() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   hearts.forEach((heart, i) => {
@@ -143,6 +189,5 @@ function animateHearts() {
   });
   requestAnimationFrame(animateHearts);
 }
-
-for (let i = 0; i < 20; i++) hearts.push(createHeart());
+for (let i = 0; i < 24; i++) hearts.push(createHeart());
 animateHearts();

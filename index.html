@@ -1,70 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Birthday Surprise</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Libs -->
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
 </head>
 <body>
 
-  <!-- 🌹 Landing Page Section -->
-  <section class="landing" id="landing">
+  <!-- 0) Loading Heart (2s) -->
+  <div id="loadingScreen" class="loading-screen" aria-hidden="true">
+    <div class="big-heart" aria-hidden="true">💗</div>
+  </div>
+
+  <!-- Background effects visible from start -->
+  <div id="particles-js" aria-hidden="true"></div>
+  <canvas id="love-canvas" aria-hidden="true"></canvas>
+
+  <!-- 1) Landing Page -->
+  <section class="landing" id="landing" role="region" aria-label="Landing">
     <h1 class="landing-title">Happy Birthday, My Love 💖</h1>
-    <button class="next-button" id="nextBtn">Next</button>
+    <button class="next-button" id="nextBtn" aria-label="Go to main page">Next</button>
   </section>
 
-  <!-- 🌌 Main Content Section (initially hidden) -->
-  <section class="main-content hidden" id="mainContent">
-    <div id="particles-js"></div>
-
-    <!-- Music -->
-    <audio id="bg-music" autoplay loop>
-      <source src="audio/your-music.mp3" type="audio/mpeg">
+  <!-- 2) Main Content (hidden at first) -->
+  <section class="main-content hidden" id="mainContent" role="region" aria-label="Main content">
+    <!-- Background music (will be started by user gesture) -->
+    <audio id="bg-music" loop>
+      <source src="audio/your-music.mp3" type="audio/mpeg"/>
     </audio>
 
-    <!-- Hero Message -->
+    <!-- Voice Note (separate, short message) -->
+    <audio id="voice-note">
+      <source src="audio/love-note.mp3" type="audio/mpeg"/>
+    </audio>
+
+    <!-- Hero -->
     <section class="hero">
-      <h1>🌹 Happy Birthday, <span class="name">Muhammad Rayhan Agus Pratama</span>! 🌹</h1>
-      <div id="typed-text"></div>
+      <h1 class="glow-title">
+        🌹 Happy Birthday, <span class="name-glow shimmer">Muhammad Rayhan Agus Pratama</span>! 🌹
+      </h1>
+
+      <div class="hero-actions">
+        <button id="playMusic" class="pill-btn" aria-pressed="false">▶ Play Music</button>
+        <button id="playVoice" class="pill-btn" aria-pressed="false">▶ Play Voice Note</button>
+      </div>
     </section>
 
-    <!-- Countdown Timer -->
-    <section class="countdown">
+    <!-- Countdown -->
+    <section class="countdown" aria-label="Countdown to next birthday">
       <h2>Countdown to your next birthday:</h2>
-      <div id="countdown-timer"></div>
+      <div id="countdown-timer" class="timer" aria-live="polite"></div>
     </section>
 
-    <!-- Secret Code Box -->
-    <section class="secret-box" id="secretBox">
+    <!-- Secret Code -->
+    <section class="secret-box" id="secretBox" aria-label="Secret code">
       <p class="secret-prompt">Masukkan kode rahasia untuk membuka hadiah 🎁</p>
-      <input type="text" id="secretInput" placeholder="Masukkan kode...">
-      <button class="unlock-button" id="unlockBtn">Buka!</button>
+      <input
+        type="password"
+        id="secretInput"
+        placeholder="Enter our special date 💖"
+        inputmode="numeric"
+        aria-label="Secret code"
+        autocomplete="off"
+      />
+      <button class="unlock-button" id="unlockBtn" aria-label="Unlock surprise">Buka!</button>
     </section>
 
-    <!-- Surprise Popup Image (hidden by default) -->
-    <div class="popup hidden" id="lovePopup">
+    <!-- Surprise Popup -->
+    <div class="popup hidden" id="lovePopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
       <div class="popup-content">
-        <span class="close-btn" id="closePopup">&times;</span>
-        <h2>💌 Surprise Love Letter 💌</h2>
-        <img src="images/love-letter.png" alt="Love Letter" class="love-image">
+        <button class="close-btn" id="closePopup" aria-label="Close popup">&times;</button>
+        <h2 id="popupTitle">💌 Surprise Love Letter 💌</h2>
+        <img src="images/love-letter.png" alt="A lovely letter just for you" class="love-image"/>
       </div>
     </div>
 
-    <!-- Wrong Code Message -->
-    <div class="wrong-code-screen hidden" id="wrongCode">
+    <!-- Wrong Code Screen -->
+    <div class="wrong-code-screen hidden" id="wrongCode" role="alertdialog" aria-labelledby="wrongTitle">
       <div class="wrong-code-content">
-        <h2>Yah, salah 😢</h2>
+        <h2 id="wrongTitle">Yah, salah 😢</h2>
         <p>Kamu lupa momen penting kita?</p>
         <button id="retryBtn" class="retry-button">Coba Lagi</button>
       </div>
     </div>
   </section>
-
-  <!-- Canvas Love Animation -->
-  <canvas id="love-canvas"></canvas>
 
   <!-- Scripts -->
   <script src="script.js"></script>

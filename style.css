@@ -1,201 +1,148 @@
-/* Global Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Global */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root{
+  --pink:#ff4f87;
+  --pink-2:#ff76a3;
+  --text:#fff;
+  --muted:#c9c9c9;
+  --bg:#000;
+  --panel:#0c0c0c;
+  --blur: blur(10px);
+  --radius: 16px;
 }
+html, body { height: 100%; }
 body {
-  background-color: #000;
-  color: #fff;
-  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   overflow-x: hidden;
   line-height: 1.6;
 }
 
+/* Background Effects */
 #particles-js {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+  position: fixed; inset: 0;
+  z-index: -2;
 }
 #love-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
+  position: fixed; inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
-/* Landing Page */
-.landing {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background: #000;
-  text-align: center;
+/* Loading Screen (2s) */
+.loading-screen{
+  position: fixed; inset:0; display:grid; place-items:center;
+  background: radial-gradient(800px 600px at 50% -10%, rgba(255,79,135,.2), transparent), #000;
+  z-index: 9999;
+  animation: fadeOut 2s ease 1.6s forwards;
 }
-.landing-title {
-  font-size: 2.5rem;
-  color: #ff4f87;
-  margin-bottom: 20px;
-}
-.next-button {
-  padding: 12px 24px;
-  font-size: 1.1rem;
-  border: none;
-  background: #ff4f87;
-  color: white;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-.next-button:hover {
-  transform: scale(1.05);
-}
+.big-heart{ font-size: clamp(64px, 12vw, 140px); animation: pulse .9s infinite ease-in-out; }
+@keyframes pulse{ 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+@keyframes fadeOut{ to{ opacity:0; visibility:hidden } }
 
-/* Hero Section */
-.hero {
-  padding: 120px 20px 60px;
-  text-align: center;
+/* Landing */
+.landing{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height: 100vh; text-align:center; padding: 24px;
+  backdrop-filter: var(--blur);
 }
-.hero h1 {
-  font-size: 2.2em;
-  font-weight: 600;
+.landing-title{
+  font-size: clamp(28px, 6vw, 56px);
+  color: var(--pink);
+  margin-bottom: 18px;
+  text-shadow: 0 0 30px rgba(255,79,135,.3);
+}
+.next-button{
+  padding: 12px 24px; font-size: 1.05rem; border: none; cursor: pointer;
+  border-radius: 999px; color:#fff; background: linear-gradient(135deg, var(--pink), var(--pink-2));
+  box-shadow: 0 10px 30px rgba(255,79,135,.35);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.next-button:hover{ transform: translateY(-2px); }
+
+/* Main */
+.main-content{ padding-bottom: 60px; }
+.hidden{ display:none !important; }
+
+/* Hero */
+.hero{ padding: 120px 20px 40px; text-align:center; }
+
+/* ✨ Glow ditambah di sini */
+.hero h1{
+  font-size: clamp(24px, 4.6vw, 40px);
+  font-weight: 700;
   color: #fff;
+  text-shadow:
+    0 0 6px rgba(255,79,135,.6),
+    0 0 14px rgba(255,79,135,.4),
+    0 0 24px rgba(255,79,135,.25);
 }
-.name {
-  color: #ff4f87;
+.name{
+  color: var(--pink);
   font-style: italic;
-  font-weight: bold;
+  font-weight: 700;
+  text-shadow:
+    0 0 8px rgba(255,79,135,.7),
+    0 0 18px rgba(255,154,187,.5),
+    0 0 30px rgba(255,118,163,.35);
 }
-#typed-text {
-  margin-top: 20px;
-  font-size: 1.2em;
-  color: #c9c9c9;
+#typed-text{ margin-top: 14px; font-size: 1.1rem; color: var(--muted); }
+
+.hero-actions{ display:flex; gap:12px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.pill-btn{
+  padding: 10px 16px; border-radius: 999px; border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06); color:#fff; cursor:pointer;
+  transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
 }
+.pill-btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,.1); }
 
 /* Countdown */
-.countdown {
-  text-align: center;
-  margin: 30px 0;
-  color: #ffcce6;
-  font-size: 1.4em;
-}
+.countdown{ text-align:center; margin:30px 0; color:#ffcce6; }
+.timer{ font-size: clamp(18px, 3.2vw, 24px); letter-spacing:.5px; }
 
-/* Secret Code Box */
-.secret-box {
-  text-align: center;
-  margin: 40px 0;
+/* Secret Code */
+.secret-box{ text-align:center; margin: 38px 0; }
+.secret-prompt{ font-size:1.1rem; margin-bottom:10px; color:#ffd7e7; }
+#secretInput{
+  padding: 12px 14px; width: min(320px, 85%); font-size:1rem; border-radius: 12px; border:1px solid rgba(255,255,255,.14);
+  background: #0f0f10; color:#fff; margin-bottom:10px; text-align:center; letter-spacing:.2em;
 }
-.secret-prompt {
-  font-size: 1.2em;
-  margin-bottom: 10px;
-}
-#secretInput {
-  padding: 10px;
-  width: 250px;
-  font-size: 1em;
-  border-radius: 10px;
-  border: none;
-  margin-bottom: 10px;
-}
-.unlock-button {
-  padding: 10px 20px;
-  font-size: 1em;
-  background: #ff4f87;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
+.unlock-button{
+  padding: 12px 18px; font-size: 1rem; background: linear-gradient(135deg, var(--pink), var(--pink-2));
+  color:white; border:none; border-radius:12px; cursor:pointer; box-shadow: 0 10px 30px rgba(255,79,135,.35);
 }
 
 /* Popup */
-.popup {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.8);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
+.popup{
+  position: fixed; inset:0; background: rgba(0,0,0,.8);
+  display:flex; justify-content:center; align-items:center; z-index: 1000;
 }
-.popup-content {
-  background: #111;
-  padding: 20px;
-  border-radius: 16px;
-  text-align: center;
-  max-width: 90%;
-  width: 95%;
-  box-shadow: 0 0 30px #ff4f87aa;
+.popup-content{
+  position: relative; background: #111; padding: 22px; border-radius: 18px; text-align:center;
+  max-width: 92%; width: 560px; box-shadow: 0 0 30px #ff4f87aa; border: 1px solid rgba(255,255,255,.08);
 }
-.popup-content img.love-image {
-  width: 90%;
-  max-width: 400px;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 0 20px #ff4f87aa;
-  animation: popIn 0.4s ease;
+.popup-content img.love-image{
+  width: 92%; max-width: 460px; height:auto; border-radius: 12px; box-shadow: 0 0 20px #ff4f87aa;
+  animation: popIn .4s ease;
 }
-@keyframes popIn {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.close-btn {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  font-size: 2em;
-  color: white;
-  cursor: pointer;
+@keyframes popIn{ from{ transform:scale(.9); opacity:0 } to{ transform:scale(1); opacity:1 } }
+.close-btn{
+  position:absolute; top: 10px; right:14px; font-size: 1.8rem; line-height:1; color:#fff; cursor:pointer; background: transparent; border:0;
 }
 
-/* Wrong Code Screen */
-.wrong-code-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 50vh;
-  color: #ff4f87;
+/* Wrong Code */
+.wrong-code-screen{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  min-height: 40vh; color: var(--pink);
 }
-.retry-button {
-  padding: 10px 20px;
-  margin-top: 20px;
-  font-size: 1em;
-  background: #ff4f87;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-/* Utility */
-.hidden {
-  display: none;
+.retry-button{
+  padding: 10px 20px; margin-top: 14px; font-size: 1rem;
+  background: linear-gradient(135deg, var(--pink), var(--pink-2));
+  color:white; border:none; border-radius:12px; cursor:pointer;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-thumb {
-  background: #ff4f87;
-  border-radius: 20px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+::-webkit-scrollbar{ width: 8px; }
+::-webkit-scrollbar-thumb{ background: var(--pink); border-radius: 20px; }
+::-webkit-scrollbar-track{ background: transparent; }

@@ -4,23 +4,63 @@ const nextBtn       = document.getElementById('nextBtn');
 const landing       = document.getElementById('landing');
 const mainContent   = document.getElementById('mainContent');
 
-const bgMusic   = document.getElementById('bg-music');
-const voiceNote = document.getElementById('voice-note');
-const playMusicBtn = document.getElementById('playMusic');
-const playVoiceBtn = document.getElementById('playVoice');
+const bgMusic       = document.getElementById('bg-music');
+const voiceNote     = document.getElementById('voice-note');
+const playMusicBtn  = document.getElementById('playMusic');
+const playVoiceBtn  = document.getElementById('playVoice');
 
 // Popup & Secret
-const unlockBtn  = document.getElementById('unlockBtn');
-const secretInput= document.getElementById('secretInput');
-const lovePopup  = document.getElementById('lovePopup');
-const wrongCode  = document.getElementById('wrongCode');
-const retryBtn   = document.getElementById('retryBtn');
-const secretBox  = document.getElementById('secretBox');
-const closePopup = document.getElementById('closePopup');
+const unlockBtn   = document.getElementById('unlockBtn');
+const secretInput = document.getElementById('secretInput');
+const lovePopup   = document.getElementById('lovePopup');
+const wrongCode   = document.getElementById('wrongCode');
+const retryBtn    = document.getElementById('retryBtn');
+const secretBox   = document.getElementById('secretBox');
+const closePopup  = document.getElementById('closePopup');
 
 // Canvas (hearts)
 const canvas = document.getElementById('love-canvas');
-const ctx = canvas.getContext('2d');
+const ctx    = canvas.getContext('2d');
+
+// ===== TYPED.JS – helper agar tidak dobel & aman urutan load =====
+let typedInstance = null;
+function startTypedOnce() {
+  const target = document.getElementById('typed-text');
+  if (!target) return; // elemen belum ada
+
+  // kalau sudah pernah dibuat, destroy dulu biar tidak dobel
+  if (typedInstance && typeof typedInstance.destroy === 'function') {
+    typedInstance.destroy();
+    typedInstance = null;
+  }
+
+  // jika library belum kebaca, kasih fallback text
+  if (typeof window.Typed === 'undefined') {
+    target.textContent = "Semoga hari-harimu penuh cinta dan kebahagiaan 💖";
+    return;
+  }
+
+  // jalankan di frame berikutnya setelah mainContent kelihatan
+  requestAnimationFrame(() => {
+    typedInstance = new Typed('#typed-text', {
+      strings: [
+        "Semoga hari-harimu penuh cinta dan kebahagiaan 💖",
+        "Terima kasih telah hadir di dunia ini 🌍",
+        "Selamat ulang tahun yang ke-23! 🎂",
+        "I love youu kakk 💖",
+        "Semoga semua impianmu menjadi kenyataan! 🌟",
+        "Kamu adalah bintang yang bersinar di hidupku ⭐",
+        "Dari Linda Cantik💖",
+        "Special for you! 🎁"
+      ],
+      typeSpeed: 50,
+      backSpeed: 30,
+      backDelay: 900,
+      smartBackspace: true,
+      loop: true
+    });
+  });
+}
 
 // === 0) LOADING → LANDING (2s) ===
 window.addEventListener('load', () => {
@@ -36,32 +76,17 @@ nextBtn.addEventListener('click', async () => {
   landing.classList.add('hidden');
   mainContent.classList.remove('hidden');
 
-  // try starting bgMusic on user gesture
+  // coba mulai bgMusic (user gesture)
   try {
     await bgMusic.play();
     playMusicBtn.textContent = '⏸ Pause Music';
     playMusicBtn.setAttribute('aria-pressed', 'true');
   } catch (_) {
-    // if blocked, leave button to manually start
     playMusicBtn.textContent = '▶ Play Music';
   }
 
-  // Start Typed.js after main visible (for nicer effect)
-  new Typed('#typed-text', {
-    strings: [
-      "Semoga hari-harimu penuh cinta dan kebahagiaan 💖",
-      "Terima kasih telah hadir di dunia ini 🌍",
-      "Selamat ulang tahun yang ke-23! 🎂",
-      "I love youu kakk 💖",
-      "Semoga semua impianmu menjadi kenyataan! 🌟",
-      "Kamu adalah bintang yang bersinar di hidupku ⭐",
-      "Dari Linda Cantik💖",
-      "Special for you! 🎁",
-    ],
-    typeSpeed: 50,
-    backSpeed: 30,
-    loop: true
-  });
+  // MULAI TYPED setelah main tampil (panggil SEKALI saja)
+  startTypedOnce();
 });
 
 // === MUSIC CONTROLS ===

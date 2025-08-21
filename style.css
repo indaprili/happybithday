@@ -87,7 +87,15 @@ body {
     0 0 18px rgba(255,154,187,.5),
     0 0 30px rgba(255,118,163,.35);
 }
-#typed-text{ margin-top: 14px; font-size: 1.1rem; color: var(--muted); }
+#typed-text {
+  display: inline-block;
+  min-height: 1.4em;   /* supaya area tetap ada walau teks kosong */
+  margin-top: 14px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;          /* biar nggak ketiban animasi canvas/roses */
+}
 
 .hero-actions{ display:flex; gap:12px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
 .pill-btn{
